@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
     <title>Gestão de Brownies Caseiros</title>
-    
-    <link rel="manifest" href="./manifest.json">
+
+    <!-- Configurações PWA e aparência nativa mobile -->
     <meta name="theme-color" content="#4e2a1e">
     <meta name="description" content="Gestão de receitas, custos, insumos, metas e vendas de brownies caseiros.">
     <meta name="mobile-web-app-capable" content="yes">
@@ -71,19 +71,17 @@
         }
 
         .splash-brownie-wrap {
-            width: min(64vw, 250px);
-            height: min(64vw, 250px);
+            width: min(64vw, 240px);
+            height: min(64vw, 240px);
             display: flex;
             align-items: center;
             justify-content: center;
             animation: floatCute 2.2s ease-in-out infinite;
         }
 
-        .splash-brownie-wrap img,
         .splash-brownie-wrap svg {
             width: 100%;
             height: 100%;
-            object-fit: contain;
             filter: drop-shadow(0 16px 26px rgba(78, 42, 30, 0.16));
         }
 
@@ -97,7 +95,7 @@
         }
 
         /* =========================================================
-           2. PÁGINA DEDICADA DE LOGIN & CRIAR CONTA
+           2. PÁGINA DEDICADA DE LOGIN, CRIAR CONTA & RECUPERAR SENHA
            ========================================================= */
         #auth-page {
             min-height: 100vh;
@@ -124,19 +122,17 @@
         }
 
         .auth-logo-mini {
-            width: 76px;
-            height: 76px;
+            width: 74px;
+            height: 74px;
             margin: 0 auto 10px auto;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .auth-logo-mini img,
         .auth-logo-mini svg {
             width: 100%;
             height: 100%;
-            object-fit: contain;
             filter: drop-shadow(0 6px 12px rgba(78, 42, 30, 0.15));
         }
 
@@ -229,6 +225,31 @@
             cursor: pointer;
             font-size: 1rem;
             padding: 4px;
+        }
+
+        /* Regras dinâmicas de senha na aba Criar Conta (fonte pequena 0.7rem) */
+        .password-rules-list {
+            list-style: none;
+            margin: 8px 0 0 0;
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.7rem;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .password-rule-item {
+            color: #dc2626;
+            transition: color 0.18s ease;
+        }
+
+        .password-rule-item.valid {
+            color: #047857;
         }
 
         .auth-aux-row {
@@ -475,6 +496,7 @@
         .form-group {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         label {
@@ -491,6 +513,7 @@
             border-radius: 8px;
             font-size: 0.95rem;
             color: var(--text);
+            max-width: 100%;
         }
 
         input:focus, select:focus, textarea:focus {
@@ -536,6 +559,7 @@
             border: none;
             border-radius: 6px;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .btn-outline {
@@ -637,6 +661,13 @@
             font-size: 1.3rem;
             font-weight: 800;
             color: #047857;
+        }
+
+        .table-responsive-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
         }
 
         table {
@@ -925,18 +956,57 @@
             .tab-btn {
                 min-width: 100%;
             }
+            /* Ajustes responsivos específicos para a aba Insumos & Compras no celular */
+            #tab-insumos .card {
+                overflow-x: hidden;
+                padding: 14px;
+            }
+            #tab-insumos .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            #tab-insumos input,
+            #tab-insumos select {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                font-size: 0.9rem;
+                padding: 9px 10px;
+            }
+            #tab-insumos .btn,
+            #tab-insumos .btn-secondary,
+            #tab-insumos .btn-outline {
+                width: 100%;
+                text-align: center;
+                font-size: 0.88rem;
+                padding: 10px 12px;
+            }
+            #tab-insumos table {
+                min-width: 390px;
+            }
+            #tab-insumos th,
+            #tab-insumos td {
+                padding: 8px 6px;
+                font-size: 0.78rem;
+                white-space: nowrap;
+            }
+            #tab-insumos #lista_compras_body input[type="number"] {
+                width: 58px;
+                max-width: 100%;
+                padding: 5px 6px;
+                font-size: 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- =========================================================
-         1. TELA DE CARREGAMENTO MINIMALISTA E FOFA (APENAS FUNDO + BROWNIE)
+         1. TELA DE CARREGAMENTO MINIMALISTA E FOFA (#fdf8f5)
          ========================================================= -->
     <div id="splash-screen" aria-label="Carregando aplicativo">
         <div class="splash-brownie-wrap">
-            <img src="icon-512.png" alt="Brownie" onerror="this.style.display='none'; document.getElementById('splash-fallback-svg').classList.remove('hidden');">
-            <svg id="splash-fallback-svg" class="hidden" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Ícone de Brownie">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Ícone de Brownie">
                 <rect x="20" y="24" width="160" height="152" rx="34" fill="#6b3826" stroke="#452115" stroke-width="5"/>
                 <rect x="23" y="24" width="154" height="118" rx="30" fill="#7d432e"/>
                 <path d="M23 128 Q52 142 82 128 T142 128 T177 128 L177 146 Q177 173 148 173 L52 173 Q23 173 23 146 Z" fill="#52281a"/>
@@ -955,14 +1025,13 @@
     </div>
 
     <!-- =========================================================
-         2. PÁGINA DEDICADA DE LOGIN & CRIAR CONTA
+         2. PÁGINA DEDICADA DE LOGIN, CRIAR CONTA & RECUPERAR SENHA
          ========================================================= -->
     <main id="auth-page" aria-label="Acesso ao sistema">
         <div class="auth-card">
             <div class="auth-header">
                 <div class="auth-logo-mini">
-                    <img src="icon-192.png" alt="Logo Brownie" onerror="this.style.display='none'; document.getElementById('auth-fallback-svg').classList.remove('hidden');">
-                    <svg id="auth-fallback-svg" class="hidden" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Brownie">
                         <rect x="20" y="24" width="160" height="152" rx="34" fill="#6b3826" stroke="#452115" stroke-width="5"/>
                         <rect x="23" y="24" width="154" height="118" rx="30" fill="#7d432e"/>
                         <path d="M52 58 C36 58, 36 80, 62 78 C98 75, 134 48, 152 62 C168 74, 108 98, 66 108 C42 114, 48 134, 84 126 C122 118, 158 96, 164 114 C169 130, 126 144, 102 142" fill="none" stroke="#fff9f4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
@@ -973,7 +1042,7 @@
             </div>
 
             <!-- Abas: Entrar ou Criar Conta -->
-            <div class="auth-tabs" role="tablist">
+            <div id="auth-main-tabs" class="auth-tabs" role="tablist">
                 <button type="button" id="tab-auth-login" class="auth-tab-btn active" role="tab" aria-selected="true" onclick="alternarModoAuth('login')">🔑 Entrar</button>
                 <button type="button" id="tab-auth-signup" class="auth-tab-btn" role="tab" aria-selected="false" onclick="alternarModoAuth('signup')">✨ Criar Conta</button>
             </div>
@@ -993,9 +1062,15 @@
                 <div class="auth-field">
                     <label for="auth_password">Senha</label>
                     <div class="password-wrap">
-                        <input type="password" id="auth_password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+                        <input type="password" id="auth_password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres" oninput="atualizarRegrasSenha()">
                         <button type="button" class="toggle-pass-btn" aria-label="Mostrar ou ocultar senha" onclick="alternarVisibilidadeSenha('auth_password')">👁️</button>
                     </div>
+                    <ul id="auth-password-rules" class="password-rules-list hidden" aria-live="polite">
+                        <li id="rule-length" class="password-rule-item">✗ Mínimo 6 dígitos</li>
+                        <li id="rule-upper" class="password-rule-item">✗ Mínimo 1 letra maiúscula</li>
+                        <li id="rule-number" class="password-rule-item">✗ Mínimo 1 número</li>
+                        <li id="rule-special" class="password-rule-item">✗ Mínimo 1 caractere especial</li>
+                    </ul>
                 </div>
 
                 <div id="auth-confirm-group" class="auth-field hidden">
@@ -1007,7 +1082,7 @@
                 </div>
 
                 <div id="auth-forgot-row" class="auth-aux-row">
-                    <button type="button" class="auth-text-link" onclick="recuperarSenha()">Esqueci minha senha</button>
+                    <button type="button" class="auth-text-link" onclick="abrirAbaRecuperarSenha()">Esqueci minha senha</button>
                 </div>
 
                 <button type="submit" id="auth-submit-btn" class="auth-submit-btn">Entrar com E-mail</button>
@@ -1017,18 +1092,35 @@
                 </div>
             </form>
 
-            <div class="auth-divider">ou</div>
+            <!-- Aba / Visualização Dedicada: Esqueci a senha -->
+            <form id="auth-recovery-form" class="hidden" onsubmit="enviarRecuperacaoSenha(event)">
+                <div class="auth-field">
+                    <label for="recovery_email">E-mail da conta</label>
+                    <input type="email" id="recovery_email" required autocomplete="email" placeholder="Digite o e-mail cadastrado">
+                    <span class="helper-note">Enviaremos um link para você redefinir sua senha.</span>
+                </div>
 
-            <!-- Botão Conta Google -->
-            <button type="button" class="google-auth-btn" onclick="entrarComGoogle()">
-                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                </svg>
-                <span>Continuar com Google</span>
-            </button>
+                <button type="submit" id="auth-recovery-btn" class="auth-submit-btn">Enviar Link de Recuperação</button>
+
+                <div class="auth-switch-hint">
+                    Lembrou sua senha? <button type="button" class="auth-text-link" onclick="alternarModoAuth('login')">Voltar para Entrar</button>
+                </div>
+            </form>
+
+            <div id="auth-social-section">
+                <div class="auth-divider">ou</div>
+
+                <!-- Botão Conta Google -->
+                <button type="button" class="google-auth-btn" onclick="entrarComGoogle()">
+                    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    </svg>
+                    <span>Continuar com Google</span>
+                </button>
+            </div>
 
             <div id="auth-feedback" class="auth-feedback hidden"></div>
 
@@ -1039,7 +1131,7 @@
     </main>
 
     <!-- =========================================================
-         3. PAINEL PRINCIPAL DO APP (LIBERADO APÓS LOGIN)
+         3. PAINEL PRINCIPAL DO APP (LIBERADO APÓS LOGIN OU PRÉVIA)
          ========================================================= -->
     <div id="app-container" class="hidden">
         <div class="container">
@@ -1055,7 +1147,7 @@
                 <div id="save_status_badge" class="save-badge hidden"></div>
             </header>
 
-            <!-- Painel de Sincronização Automática em Nuvem (Firebase Realtime Database REST API) -->
+            <!-- Painel de Sincronização Automática em Nuvem -->
             <div id="cloud_panel_card" class="card" style="padding: 14px 18px; margin-bottom: 16px; background: #fffbeb; border-color: #fde68a;">
                 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
                     <div>
@@ -1070,15 +1162,15 @@
                 <div id="cloud_config_box" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #fcd34d;">
                     <div class="grid-3">
                         <div class="form-group">
-                            <label>URL do Firebase Realtime Database</label>
+                            <label for="cloud_db_url">URL do Firebase Realtime Database</label>
                             <input type="url" id="cloud_db_url" placeholder="https://gestao-de-brownie-default-rtdb.firebaseio.com">
                         </div>
                         <div class="form-group">
-                            <label>Identificador da sala</label>
+                            <label for="cloud_room_id">Identificador da sala</label>
                             <input type="text" id="cloud_room_id" placeholder="Ex: julia-brownies-2026">
                         </div>
                         <div class="form-group" style="justify-content: flex-end;">
-                            <button type="button" class="btn" style="margin-top: 0; padding: 10px 14px; font-size: 0.88rem;" onclick="conectarNuvem()">Conectar & Sincronizar</button>
+                            <button type="button" class="btn" style="margin-top: 0; padding: 10px 14px; font-size: 0.88rem;" onclick="conectarNuvem()">Conectar &amp; Sincronizar</button>
                         </div>
                     </div>
                 </div>
@@ -1086,10 +1178,10 @@
 
             <!-- Navegação das 5 abas -->
             <div class="tabs">
-                <button type="button" id="btn-tab-lucro" class="tab-btn active" onclick="switchTab('tab-lucro', this)">1. 💵 Custos & Margem</button>
-                <button type="button" id="btn-tab-receita" class="tab-btn" onclick="switchTab('tab-receita', this)">2. 🍫 Receita & Invisíveis</button>
-                <button type="button" id="btn-tab-insumos" class="tab-btn" onclick="switchTab('tab-insumos', this)">3. 🛒 Insumos & Compras</button>
-                <button type="button" id="btn-tab-metas" class="tab-btn" onclick="switchTab('tab-metas', this)">4. 🎯 Metas & Comparador</button>
+                <button type="button" id="btn-tab-lucro" class="tab-btn active" onclick="switchTab('tab-lucro', this)">1. 💵 Custos &amp; Margem</button>
+                <button type="button" id="btn-tab-receita" class="tab-btn" onclick="switchTab('tab-receita', this)">2. 🍫 Receita &amp; Invisíveis</button>
+                <button type="button" id="btn-tab-insumos" class="tab-btn" onclick="switchTab('tab-insumos', this)">3. 🛒 Insumos &amp; Compras</button>
+                <button type="button" id="btn-tab-metas" class="tab-btn" onclick="switchTab('tab-metas', this)">4. 🎯 Metas &amp; Comparador</button>
                 <button type="button" id="btn-tab-vendas" class="tab-btn" onclick="switchTab('tab-vendas', this)">5. 💰 Controle de Vendas</button>
             </div>
 
@@ -1100,45 +1192,45 @@
                     <p class="helper-note">Preencha os ingredientes da fornada aqui na Aba 1. Os <strong>Gastos Invisíveis</strong> (tempo, luz e gás) calculados na Aba 2 são somados automaticamente.</p>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Ovos usados na receita (R$)</label>
+                            <label for="c_ovos">Ovos usados na receita (R$)</label>
                             <input type="number" id="c_ovos" step="0.01" value="3.00" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Açúcar usado na receita (R$)</label>
+                            <label for="c_acucar">Açúcar usado na receita (R$)</label>
                             <input type="number" id="c_acucar" step="0.01" value="1.50" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Margarina usada na receita (R$)</label>
+                            <label for="c_margarina">Margarina usada na receita (R$)</label>
                             <input type="number" id="c_margarina" step="0.01" value="6.50" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Achocolatado usado na receita (R$)</label>
+                            <label for="c_achocolatado">Achocolatado usado na receita (R$)</label>
                             <input type="number" id="c_achocolatado" step="0.01" value="4.80" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Farinha de Trigo usada (R$)</label>
+                            <label for="c_farinha">Farinha de Trigo usada (R$)</label>
                             <input type="number" id="c_farinha" step="0.01" value="1.00" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Extras da receita (gotas, nozes, etc.) (R$)</label>
+                            <label for="c_extras">Extras da receita (gotas, nozes, etc.) (R$)</label>
                             <input type="number" id="c_extras" step="0.01" value="0.00" oninput="aoEditarAba1()">
                         </div>
                     </div>
 
                     <div class="grid-2" style="margin-top: 14px;">
                         <div class="form-group">
-                            <label>Modo de cálculo dos Gastos Invisíveis</label>
+                            <label for="modo_invisivel">Modo de cálculo dos Gastos Invisíveis</label>
                             <select id="modo_invisivel" onchange="aoEditarAba1()">
                                 <option value="detalhado" selected>Usar Valor Real Calculado na Aba 2 (Tempo + Luz + Gás)</option>
                                 <option value="percentual">Porcentagem (%) sobre ingredientes</option>
                             </select>
                         </div>
                         <div class="form-group" id="grupo_valor_detalhado">
-                            <label>Gastos invisíveis reais da fornada (Aba 2)</label>
+                            <label for="c_invisivel_real">Gastos invisíveis reais da fornada (Aba 2)</label>
                             <input type="number" id="c_invisivel_real" step="0.01" value="0.00" readonly style="background: #f3f4f6; font-weight: 700;">
                         </div>
                         <div class="form-group hidden" id="grupo_taxa_percentual">
-                            <label>Custos invisíveis (% gás/luz/perdas)</label>
+                            <label for="c_taxa">Custos invisíveis (% gás/luz/perdas)</label>
                             <input type="number" id="c_taxa" step="1" value="25" oninput="aoEditarAba1()">
                         </div>
                     </div>
@@ -1148,19 +1240,19 @@
                     <h2>2. Rendimento, Embalagem e Multiplicador</h2>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Qtd. de pedaços PEQUENOS na forma</label>
+                            <label for="qtd_p">Qtd. de pedaços PEQUENOS na forma</label>
                             <input type="number" id="qtd_p" step="1" value="10" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Qtd. de pedaços MÉDIOS na forma (1,5x o P)</label>
+                            <label for="qtd_m">Qtd. de pedaços MÉDIOS na forma (1,5x o P)</label>
                             <input type="number" id="qtd_m" step="1" value="6" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Custo da embalagem por unidade (R$)</label>
+                            <label for="c_emb">Custo da embalagem por unidade (R$)</label>
                             <input type="number" id="c_emb" step="0.01" value="0.25" oninput="aoEditarAba1()">
                         </div>
                         <div class="form-group">
-                            <label>Multiplicador de Lucro (Ex: 2.5 ou 3.0)</label>
+                            <label for="mult_lucro">Multiplicador de Lucro (Ex: 2.5 ou 3.0)</label>
                             <input type="number" id="mult_lucro" step="0.1" value="2.5" oninput="aoEditarAba1()">
                         </div>
                     </div>
@@ -1177,23 +1269,23 @@
 
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Nome / Identificação da Receita</label>
+                            <label for="rec_titulo">Nome / Identificação da Receita</label>
                             <input type="text" id="rec_titulo" placeholder="Ex: Brownie Tradicional Casquinha Brilhante" oninput="salvarEstadoCompleto()">
                         </div>
                         <div class="form-group">
-                            <label>Temperatura do fogão / forno (ex: 180°C)</label>
+                            <label for="rec_temperatura">Temperatura do fogão / forno (ex: 180°C)</label>
                             <input type="text" id="rec_temperatura" placeholder="Ex: 180°C (pré-aquecer 10 min)" oninput="calcularGastosInvisiveis(true)">
                         </div>
                     </div>
 
                     <div class="grid-2" style="margin-top: 14px;">
                         <div class="form-group">
-                            <label>Anexar arquivo PDF da receita (fica salvo nesta aba)</label>
+                            <label for="rec_pdf_input">Anexar arquivo PDF da receita (fica salvo nesta aba)</label>
                             <input type="file" id="rec_pdf_input" accept="application/pdf,.pdf" onchange="salvarPdfReceita(this)">
                             <span class="helper-note">O PDF é salvo localmente no navegador para abrir na hora do preparo.</span>
                         </div>
                         <div class="form-group">
-                            <label>Ou adicionar Link da receita (YouTube, blog, Drive, etc.)</label>
+                            <label for="rec_link_input">Ou adicionar Link da receita (YouTube, blog, Drive, etc.)</label>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <input type="url" id="rec_link_input" placeholder="https://..." style="flex: 1; min-width: 180px;">
                                 <button type="button" class="btn-outline" style="margin-top: 0;" onclick="salvarLinkReceita()">Salvar Link</button>
@@ -1217,26 +1309,26 @@
                     <h3 style="font-size: 0.96rem; color: var(--primary); margin: 14px 0 8px 0;">⏱️ A) Tempo Gasto (Bater Massa, Assar e Preparo)</h3>
                     <div class="grid-3">
                         <div class="form-group">
-                            <label>Tempo para bater a massa (minutos)</label>
+                            <label for="inv_tempo_bater">Tempo para bater a massa (minutos)</label>
                             <input type="number" id="inv_tempo_bater" step="1" value="10" oninput="calcularGastosInvisiveis(true)">
                         </div>
                         <div class="form-group">
-                            <label>Tempo para assar no forno (minutos)</label>
+                            <label for="inv_tempo_assar">Tempo para assar no forno (minutos)</label>
                             <input type="number" id="inv_tempo_assar" step="1" value="30" oninput="calcularGastosInvisiveis(true)">
                         </div>
                         <div class="form-group">
-                            <label>Tempo extra / embalar (min)</label>
+                            <label for="inv_mao_minutos">Tempo extra / embalar (min)</label>
                             <input type="number" id="inv_mao_minutos" step="5" value="15" oninput="calcularGastosInvisiveis(true)">
                         </div>
                     </div>
 
                     <div class="grid-2" style="margin-top: 12px;">
                         <div class="form-group">
-                            <label>Quanto vale sua hora de trabalho? (R$/h)</label>
+                            <label for="inv_mao_valor_hora">Quanto vale sua hora de trabalho? (R$/h)</label>
                             <input type="number" id="inv_mao_valor_hora" step="0.50" value="12.00" oninput="calcularGastosInvisiveis(true)">
                         </div>
                         <div class="form-group">
-                            <label>Incluir custo de tempo no gasto invisível?</label>
+                            <label for="inv_mao_incluir">Incluir custo de tempo no gasto invisível?</label>
                             <select id="inv_mao_incluir" onchange="calcularGastosInvisiveis(true)">
                                 <option value="sim" selected>Sim, somar tempo gasto nos gastos invisíveis</option>
                                 <option value="nao">Não somar tempo (calcular apenas gás, luz e extras)</option>
@@ -1247,15 +1339,15 @@
                     <h3 style="font-size: 0.96rem; color: var(--primary); margin: 18px 0 8px 0;">🔥 B) Gás de Cozinha (Forno)</h3>
                     <div class="grid-3">
                         <div class="form-group">
-                            <label>Preço do botijão P13 (13kg) (R$)</label>
+                            <label for="inv_gas_preco">Preço do botijão P13 (13kg) (R$)</label>
                             <input type="number" id="inv_gas_preco" step="0.01" value="115.00" oninput="calcularGastosInvisiveis(true)">
                         </div>
                         <div class="form-group">
-                            <label>Minutos de forno ligado (gás)</label>
+                            <label for="inv_gas_minutos">Minutos de forno ligado (gás)</label>
                             <input type="number" id="inv_gas_minutos" step="1" value="35" oninput="calcularGastosInvisiveis(true)">
                         </div>
                         <div class="form-group">
-                            <label>Consumo do forno (kg/hora)</label>
+                            <label for="inv_gas_consumo">Consumo do forno (kg/hora)</label>
                             <select id="inv_gas_consumo" onchange="calcularGastosInvisiveis(true)">
                                 <option value="0.12">Forno doméstico baixo (~0,12 kg/h)</option>
                                 <option value="0.18" selected>Forno doméstico médio (~0,18 kg/h - Padrão)</option>
@@ -1268,11 +1360,11 @@
                     <h3 style="font-size: 0.96rem; color: var(--primary); margin: 18px 0 8px 0;">⚡ C) Energia Elétrica (Batedeira / Forno Elétrico / Luz)</h3>
                     <div class="grid-3">
                         <div class="form-group">
-                            <label>Tarifa de energia (R$/kWh)</label>
+                            <label for="inv_luz_tarifa">Tarifa de energia (R$/kWh)</label>
                             <input type="number" id="inv_luz_tarifa" step="0.01" value="0.92" oninput="calcularGastosInvisiveis(true)">
                         </div>
                         <div class="form-group">
-                            <label>Potência dos aparelhos (Watts)</label>
+                            <label for="inv_luz_potencia">Potência dos aparelhos (Watts)</label>
                             <select id="inv_luz_potencia" onchange="calcularGastosInvisiveis(true)">
                                 <option value="350" selected>Batedeira + Luz cozinha (~350W)</option>
                                 <option value="600">Batedeira Planetária + Micro-ondas (~600W)</option>
@@ -1281,7 +1373,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Tempo de uso elétrico (minutos)</label>
+                            <label for="inv_luz_minutos">Tempo de uso elétrico (minutos)</label>
                             <input type="number" id="inv_luz_minutos" step="1" value="15" oninput="calcularGastosInvisiveis(true)">
                         </div>
                     </div>
@@ -1296,11 +1388,11 @@
 
                     <div class="grid-3">
                         <div class="form-group">
-                            <label>Outro gasto invisível (Descrição)</label>
+                            <label for="inv_extra_nome">Outro gasto invisível (Descrição)</label>
                             <input type="text" id="inv_extra_nome" placeholder="Ex: Papel toalha / esponja">
                         </div>
                         <div class="form-group">
-                            <label>Custo por fornada (R$)</label>
+                            <label for="inv_extra_valor">Custo por fornada (R$)</label>
                             <input type="number" id="inv_extra_valor" step="0.05" placeholder="0.50">
                         </div>
                         <div class="form-group" style="justify-content: flex-end;">
@@ -1308,16 +1400,18 @@
                         </div>
                     </div>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Gasto Invisível Extra</th>
-                                <th>Custo por Fornada</th>
-                                <th>Ação</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabela_invisiveis_extras_body"></tbody>
-                    </table>
+                    <div class="table-responsive-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Gasto Invisível Extra</th>
+                                    <th>Custo por Fornada</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela_invisiveis_extras_body"></tbody>
+                        </table>
+                    </div>
 
                     <div class="result-box" id="res_gastos_invisiveis"></div>
 
@@ -1334,7 +1428,7 @@
                     <p class="helper-note">Escolha um ingrediente e calcule quanto custa apenas a parte usada na fornada.</p>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Ingrediente</label>
+                            <label for="ing_nome">Ingrediente</label>
                             <select id="ing_nome" onchange="calcularProporcao(true)">
                                 <option value="Ovos">Ovos</option>
                                 <option value="Açúcar">Açúcar</option>
@@ -1344,15 +1438,15 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Preço da embalagem fechada (R$)</label>
+                            <label for="ing_preco">Preço da embalagem fechada (R$)</label>
                             <input type="number" id="ing_preco" step="0.01" value="14.00" oninput="calcularProporcao(true)">
                         </div>
                         <div class="form-group">
-                            <label>Peso/Qtd. total da embalagem (g, ml ou un)</label>
+                            <label for="ing_total">Peso/Qtd. total da embalagem (g, ml ou un)</label>
                             <input type="number" id="ing_total" step="0.1" value="500" oninput="calcularProporcao(true)">
                         </div>
                         <div class="form-group">
-                            <label>Quanto a receita usa (mesma unidade)</label>
+                            <label for="ing_uso">Quanto a receita usa (mesma unidade)</label>
                             <input type="number" id="ing_uso" step="0.1" value="200" oninput="calcularProporcao(true)">
                         </div>
                     </div>
@@ -1364,32 +1458,34 @@
                     <h2>2. Simulador de Compra Inicial (Estoque + Utensílios)</h2>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Item (Insumo ou Utensílio)</label>
+                            <label for="comp_item">Item (Insumo ou Utensílio)</label>
                             <input type="text" id="comp_item" placeholder="Ex: Achocolatado 1kg" oninput="salvarEstadoCompleto()">
                         </div>
                         <div class="form-group">
-                            <label>Valor unitário (R$)</label>
+                            <label for="comp_valor">Valor unitário (R$)</label>
                             <input type="number" id="comp_valor" step="0.01" placeholder="24.00" oninput="salvarEstadoCompleto()">
                         </div>
                         <div class="form-group">
-                            <label>Quantidade</label>
+                            <label for="comp_qtd">Quantidade</label>
                             <input type="number" id="comp_qtd" step="1" value="1" oninput="salvarEstadoCompleto()">
                         </div>
                     </div>
                     <button type="button" class="btn btn-secondary" onclick="adicionarItemCompra()">+ Adicionar à Lista de Compras</button>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Item</th>
-                                <th>Qtd.</th>
-                                <th>Unitário (R$)</th>
-                                <th>Subtotal</th>
-                                <th>Ação</th>
-                            </tr>
-                        </thead>
-                        <tbody id="lista_compras_body"></tbody>
-                    </table>
+                    <div class="table-responsive-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Qtd.</th>
+                                    <th>Unitário (R$)</th>
+                                    <th>Subtotal</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista_compras_body"></tbody>
+                        </table>
+                    </div>
 
                     <div class="result-box" style="margin-top: 16px;">
                         <strong>ESTIMATIVA TOTAL DA COMPRA INICIAL: <span id="total_compra_geral" style="font-size: 1.2rem;">R$ 0,00</span></strong>
@@ -1404,7 +1500,7 @@
                     <p class="helper-note">Usa automaticamente o total da sua Lista de Compras (Aba 3) e o lucro calculado na Aba 1.</p>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Investimento inicial a recuperar (R$)</label>
+                            <label for="pe_investimento">Investimento inicial a recuperar (R$)</label>
                             <input type="number" id="pe_investimento" step="0.01" oninput="aoEditarInvestimento()">
                         </div>
                     </div>
@@ -1416,11 +1512,11 @@
                     <p class="helper-note">Descubra quantas fornadas e unidades precisa vender no mês para bater sua meta financeira.</p>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Meta de lucro líquido no mês (R$)</label>
+                            <label for="meta_mensal">Meta de lucro líquido no mês (R$)</label>
                             <input type="number" id="meta_mensal" step="10" value="600.00" oninput="calcularMetas(true)">
                         </div>
                         <div class="form-group">
-                            <label>Semanas de venda no mês</label>
+                            <label for="meta_semanas">Semanas de venda no mês</label>
                             <input type="number" id="meta_semanas" step="1" value="4" oninput="calcularMetas(true)">
                         </div>
                     </div>
@@ -1432,19 +1528,19 @@
                     <p class="helper-note">Compare duas opções no mercado para ver qual rende mais por real gasto.</p>
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Preço Opção A (R$)</label>
+                            <label for="comp_pa">Preço Opção A (R$)</label>
                             <input type="number" id="comp_pa" step="0.01" value="10.90" oninput="compararEmbalagens(true)">
                         </div>
                         <div class="form-group">
-                            <label>Peso Opção A (g ou ml)</label>
+                            <label for="comp_ga">Peso Opção A (g ou ml)</label>
                             <input type="number" id="comp_ga" step="1" value="370" oninput="compararEmbalagens(true)">
                         </div>
                         <div class="form-group">
-                            <label>Preço Opção B (R$)</label>
+                            <label for="comp_pb">Preço Opção B (R$)</label>
                             <input type="number" id="comp_pb" step="0.01" value="24.00" oninput="compararEmbalagens(true)">
                         </div>
                         <div class="form-group">
-                            <label>Peso Opção B (g ou ml)</label>
+                            <label for="comp_gb">Peso Opção B (g ou ml)</label>
                             <input type="number" id="comp_gb" step="1" value="1000" oninput="compararEmbalagens(true)">
                         </div>
                     </div>
@@ -1488,11 +1584,11 @@
 
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Preço de venda do PEQUENO (R$)</label>
+                            <label for="venda_preco_p">Preço de venda do PEQUENO (R$)</label>
                             <input type="number" id="venda_preco_p" step="0.01" oninput="aoEditarPrecoVenda()">
                         </div>
                         <div class="form-group">
-                            <label>Preço de venda do MÉDIO (R$)</label>
+                            <label for="venda_preco_m">Preço de venda do MÉDIO (R$)</label>
                             <input type="number" id="venda_preco_m" step="0.01" oninput="aoEditarPrecoVenda()">
                         </div>
                     </div>
@@ -1509,7 +1605,7 @@
                     </div>
 
                     <h3 style="margin-top: 24px; color: var(--primary); font-size: 1.02rem;">Histórico de Dias / Fechamentos Salvos</h3>
-                    <div style="overflow-x: auto;">
+                    <div class="table-responsive-wrap">
                         <table>
                             <thead>
                                 <tr>
@@ -1574,7 +1670,7 @@
     // =========================================================
     // TELA DE CARREGAMENTO MINIMALISTA (#fdf8f5 + BROWNIE)
     // =========================================================
-    function iniciarSplashScreen(duracaoMs = 1350) {
+    function iniciarSplashScreen(duracaoMs = 1200) {
         const splash = document.getElementById('splash-screen');
         if (!splash) return;
         splash.classList.remove('fade-out');
@@ -1584,15 +1680,15 @@
     }
 
     function reverTelaCarregamento() {
-        iniciarSplashScreen(1350);
+        iniciarSplashScreen(1200);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-        iniciarSplashScreen(1350);
+        iniciarSplashScreen(1200);
     });
 
     // =========================================================
-    // AUTENTICAÇÃO: E-MAIL/SENHA, CRIAR CONTA E GOOGLE (signInWithPopup)
+    // AUTENTICAÇÃO: E-MAIL/SENHA, CRIAR CONTA, RECUPERAR & GOOGLE
     // =========================================================
     const FIREBASE_AUTH_CONFIG = {
         apiKey: "AIzaSyACmfuLcs2hXVK-VB_0OU5fGKMdRmhvzVw",
@@ -1607,12 +1703,54 @@
 
     let firebaseAuth = null;
     let firebaseAuthDisponivel = false;
-    let modoAuthAtual = 'login'; // 'login' ou 'signup'
+    let modoAuthAtual = 'login'; // 'login', 'signup' ou 'recovery'
+
+    function avaliarRegrasSenha(senha) {
+        const valor = String(senha || '');
+        return {
+            minLength: valor.length >= 6,
+            hasUpper: /[A-ZÀ-Ú]/.test(valor),
+            hasNumber: /\d/.test(valor),
+            hasSpecial: /[^A-Za-z0-9]/.test(valor)
+        };
+    }
+
+    function atualizarRegrasSenha() {
+        const rulesList = document.getElementById('auth-password-rules');
+        const passInput = document.getElementById('auth_password');
+        if (!rulesList || !passInput) return;
+
+        if (modoAuthAtual !== 'signup') {
+            rulesList.classList.add('hidden');
+            return;
+        }
+
+        rulesList.classList.remove('hidden');
+        const status = avaliarRegrasSenha(passInput.value);
+
+        const itens = [
+            { id: 'rule-length', ok: status.minLength, label: 'Mínimo 6 dígitos' },
+            { id: 'rule-upper', ok: status.hasUpper, label: 'Mínimo 1 letra maiúscula' },
+            { id: 'rule-number', ok: status.hasNumber, label: 'Mínimo 1 número' },
+            { id: 'rule-special', ok: status.hasSpecial, label: 'Mínimo 1 caractere especial' }
+        ];
+
+        itens.forEach(item => {
+            const el = document.getElementById(item.id);
+            if (!el) return;
+            el.classList.toggle('valid', item.ok);
+            el.textContent = `${item.ok ? '✓' : '✗'} ${item.label}`;
+        });
+    }
 
     function alternarModoAuth(modo) {
         modoAuthAtual = modo;
+        const mainTabs = document.getElementById('auth-main-tabs');
         const tabLogin = document.getElementById('tab-auth-login');
         const tabSignup = document.getElementById('tab-auth-signup');
+        const emailForm = document.getElementById('auth-email-form');
+        const recoveryForm = document.getElementById('auth-recovery-form');
+        const socialSection = document.getElementById('auth-social-section');
         const nameGroup = document.getElementById('auth-name-group');
         const confirmGroup = document.getElementById('auth-confirm-group');
         const forgotRow = document.getElementById('auth-forgot-row');
@@ -1623,6 +1761,27 @@
         const confirmInput = document.getElementById('auth_password_confirm');
 
         limparFeedbackAuth();
+
+        if (modo === 'recovery') {
+            mainTabs.classList.add('hidden');
+            emailForm.classList.add('hidden');
+            socialSection.classList.add('hidden');
+            recoveryForm.classList.remove('hidden');
+
+            const emailAtual = (document.getElementById('auth_email').value || '').trim();
+            const recoveryInput = document.getElementById('recovery_email');
+            if (emailAtual && !recoveryInput.value) {
+                recoveryInput.value = emailAtual;
+            }
+            subtitle.textContent = 'Recuperação de senha por e-mail';
+            setTimeout(() => recoveryInput.focus(), 20);
+            return;
+        }
+
+        mainTabs.classList.remove('hidden');
+        emailForm.classList.remove('hidden');
+        socialSection.classList.remove('hidden');
+        recoveryForm.classList.add('hidden');
 
         if (modo === 'signup') {
             tabSignup.classList.add('active');
@@ -1656,6 +1815,12 @@
             passInput.setAttribute('autocomplete', 'current-password');
             switchHint.innerHTML = 'Ainda não tem conta? <button type="button" class="auth-text-link" onclick="alternarModoAuth(\'signup\')">Criar conta agora</button>';
         }
+
+        atualizarRegrasSenha();
+    }
+
+    function abrirAbaRecuperarSenha() {
+        alternarModoAuth('recovery');
     }
 
     function alternarVisibilidadeSenha(inputId) {
@@ -1783,13 +1948,28 @@
             return;
         }
 
-        if (modoAuthAtual === 'signup' && senha !== senhaConfirm) {
-            mostrarFeedbackAuth('As senhas digitadas não coincidem. Verifique e tente novamente.', 'error');
-            return;
+        if (modoAuthAtual === 'signup') {
+            atualizarRegrasSenha();
+            const status = avaliarRegrasSenha(senha);
+            const faltantes = [];
+            if (!status.minLength) faltantes.push('mínimo 6 dígitos');
+            if (!status.hasUpper) faltantes.push('mínimo 1 letra maiúscula');
+            if (!status.hasNumber) faltantes.push('mínimo 1 número');
+            if (!status.hasSpecial) faltantes.push('mínimo 1 caractere especial');
+
+            if (faltantes.length > 0) {
+                mostrarFeedbackAuth(`A senha precisa atender: ${faltantes.join(', ')}.`, 'error');
+                return;
+            }
+
+            if (senha !== senhaConfirm) {
+                mostrarFeedbackAuth('As senhas digitadas não coincidem. Verifique e tente novamente.', 'error');
+                return;
+            }
         }
 
         if (!firebaseAuthDisponivel || !firebaseAuth) {
-            mostrarFeedbackAuth('Neste ambiente isolado de prévia não há conexão com o servidor de login. Clique em "Testar painel sem login (modo prévia)" logo abaixo ou abra o link publicado em HTTPS.', 'error');
+            mostrarFeedbackAuth('Neste ambiente de prévia não há conexão com o servidor de login. Clique em "Testar painel sem login (modo prévia)" logo abaixo ou abra o link publicado em HTTPS.', 'error');
             return;
         }
 
@@ -1818,22 +1998,36 @@
         }
     }
 
-    async function recuperarSenha() {
+    async function enviarRecuperacaoSenha(event) {
+        event.preventDefault();
         limparFeedbackAuth();
-        const email = (document.getElementById('auth_email').value || '').trim();
+
+        const email = (document.getElementById('recovery_email').value || '').trim();
+        const btn = document.getElementById('auth-recovery-btn');
+
         if (!email) {
-            mostrarFeedbackAuth('Digite seu e-mail no campo acima primeiro para receber o link de redefinição de senha.', 'error');
+            mostrarFeedbackAuth('Digite o e-mail cadastrado para receber o link de recuperação.', 'error');
             return;
         }
+
+        document.getElementById('auth_email').value = email;
+
         if (!firebaseAuthDisponivel || !firebaseAuth) {
-            mostrarFeedbackAuth('Disponível na versão publicada em HTTPS.', 'error');
+            mostrarFeedbackAuth(`Solicitação preparada para ${email}. Na versão publicada em HTTPS, o link de redefinição de senha será enviado automaticamente por e-mail.`, 'success');
             return;
         }
+
+        btn.disabled = true;
+        btn.textContent = 'Enviando link...';
+
         try {
             await firebaseAuth.sendPasswordResetEmail(email);
-            mostrarFeedbackAuth(`Enviamos um e-mail de redefinição de senha para ${email}. Verifique sua caixa de entrada e spam.`, 'success');
+            mostrarFeedbackAuth(`Enviamos um link de redefinição de senha para ${email}. Verifique sua caixa de entrada e spam.`, 'success');
         } catch (e) {
             mostrarFeedbackAuth(traduzirErroFirebaseAuth(e && e.code ? e.code : 'erro'), 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Enviar Link de Recuperação';
         }
     }
 
@@ -1850,7 +2044,6 @@
 
         const provider = new firebase.auth.GoogleAuthProvider();
         try {
-            // Usa signInWithPopup também no celular para evitar o erro "missing initial state"
             const cred = await firebaseAuth.signInWithPopup(provider);
             liberarAcessoApp(cred && cred.user ? cred.user : firebaseAuth.currentUser);
             mostrarToast('Login Google realizado com sucesso!');
@@ -2548,7 +2741,7 @@
                     <div style="margin-top:6px;">Valor: <strong>${maoIncluir ? formatBRL(custoTempo) : 'Não somado (' + formatBRL(custoTempoBruto) + ')'}</strong></div>
                 </div>
                 <div class="price-card">
-                    <h3>🔥 Gás & ⚡ Luz</h3>
+                    <h3>🔥 Gás &amp; ⚡ Luz</h3>
                     <div>Gás (${gasMin} min): <strong>${formatBRL(custoGas)}</strong></div>
                     <div>Luz (${luzMin} min): <strong>${formatBRL(custoLuz)}</strong></div>
                 </div>
@@ -2693,7 +2886,7 @@
         }
         const custo = (preco / total) * uso;
         estadoGlobal.ultimoProporcional = custo;
-        box.innerHTML = `Custo proporcional de <strong>${nome}</strong> na receita: <span class="price-highlight">${formatBRL(custo)}</span>`;
+        box.innerHTML = `Custo proporcional de <strong>${escaparHTML(nome)}</strong> na receita: <span class="price-highlight">${formatBRL(custo)}</span>`;
         if (salvar) salvarEstadoCompleto();
     }
 
@@ -2746,7 +2939,7 @@
     function editarItemCompra(idx, campo, novoValor) {
         if (!listaCompras[idx]) return;
         if (campo === 'qtd') {
-            const q = parseInt(novoValor);
+            const q = parseInt(novoValor, 10);
             listaCompras[idx].qtd = (!isNaN(q) && q > 0) ? q : 1;
         } else if (campo === 'valor') {
             const v = parseFloat(novoValor);
@@ -2760,7 +2953,7 @@
     function adicionarItemCompra() {
         const item = document.getElementById('comp_item').value.trim();
         const valor = parseFloat(document.getElementById('comp_valor').value);
-        const qtd = parseInt(document.getElementById('comp_qtd').value);
+        const qtd = parseInt(document.getElementById('comp_qtd').value, 10);
 
         if (!item || isNaN(valor) || valor < 0 || isNaN(qtd) || qtd <= 0) {
             mostrarToast("Preencha o nome do item, um valor válido e quantidade maior que zero.", true);
@@ -3010,7 +3203,7 @@
                     <div>Total geral: <strong>${totalGeralP + totalGeralM} brownies</strong></div>
                 </div>
                 <div class="price-card">
-                    <h3>💵 Entradas & Custos</h3>
+                    <h3>💵 Entradas &amp; Custos</h3>
                     <div>Total vendido (Bruto): <strong>${formatBRL(totalGeralFat)}</strong></div>
                     <div>Custo de produção: <strong>${formatBRL(totalGeralCusto)}</strong></div>
                 </div>
@@ -3092,19 +3285,6 @@
             });
         }
     })();
-</script>
-   
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', async () => {
-            try {
-                const registro = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
-                registro.update().catch(() => {});
-            } catch (erro) {
-                console.warn('Não foi possível registrar o modo offline:', erro);
-            }
-        });
-    }
 </script>
 
 </body>
